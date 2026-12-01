@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Drawing;
 using System.Linq;
@@ -13,12 +13,12 @@ namespace SASA
             InitializeComponent();
         }
 
-        sanerEntities stk = new sanerEntities();
+        sanerEntities raik = new sanerEntities();
 
         private void Form1_Load(object sender, EventArgs e)
         {
             // 1. KATEGORİLER TABLOSU
-            var kategori = stk.Kategoriler
+            var kategori = raik.Kategoriler
                 .Select(y => new
                 {
                     y.KategoriID,
@@ -37,20 +37,20 @@ namespace SASA
 
                 if (item.KategoriID == 1)
                 {
-                    dgKategoriler.Rows[satirnosu].DefaultCellStyle.BackColor = Color.LightBlue; // Açık Mavi
+                    dgKategoriler.Rows[satirnosu].DefaultCellStyle.BackColor = Color.LightBlue;
                 }
                 else if (item.KategoriID == 2)
                 {
-                    dgKategoriler.Rows[satirnosu].DefaultCellStyle.BackColor = Color.LightGreen; // Açık Yeşil
+                    dgKategoriler.Rows[satirnosu].DefaultCellStyle.BackColor = Color.LightGreen;
                 }
                 else if (item.KategoriID == 3)
                 {
-                    dgKategoriler.Rows[satirnosu].DefaultCellStyle.BackColor = Color.Red; // Kırmızı
-                    dgKategoriler.Rows[satirnosu].DefaultCellStyle.ForeColor = Color.White; // Kırmızı üstüne beyaz yazı
+                    dgKategoriler.Rows[satirnosu].DefaultCellStyle.BackColor = Color.Red;
+                    dgKategoriler.Rows[satirnosu].DefaultCellStyle.ForeColor = Color.White;
                 }
                 else if (item.KategoriID == 4)
                 {
-                    dgKategoriler.Rows[satirnosu].DefaultCellStyle.BackColor = Color.Yellow; // Sarı
+                    dgKategoriler.Rows[satirnosu].DefaultCellStyle.BackColor = Color.Yellow;
                 }
             }
 
@@ -60,7 +60,7 @@ namespace SASA
 
         void tlistele()
         {
-            var tedarikci = stk.Tedarikciler
+            var tedarikci = raik.Tedarikciler
                 .Select(y => new
                 {
                     y.TedarikciID,
@@ -78,7 +78,6 @@ namespace SASA
             {
                 int satirnosu = dgTedarikciler.Rows.Add(item.TedarikciID, item.FirmaAdi, item.Telefon);
 
-                // Örnek: ID'si 1 olanı turuncu, 3 olanı mor yapalım
                 if (item.TedarikciID == 1)
                 {
                     dgTedarikciler.Rows[satirnosu].DefaultCellStyle.BackColor = Color.Orange;
